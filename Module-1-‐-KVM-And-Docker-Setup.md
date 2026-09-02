@@ -6,3 +6,25 @@
 
 
 # Check Processor virtualization support 
+
+<img width="1912" height="368" alt="image" src="https://github.com/user-attachments/assets/dbdd95e9-7c8c-4b28-b3e4-b4e4bfbae716" />
+
+# Update the package index and install KVM packages
+
+`sudo apt update`
+
+`sudo apt install -y qemu-system-x86 libvirt-daemon-system libvirt-clients \
+bridge-utils virtinst virt-manager cockpit cockpit-machines`
+
+# Add your user to the libvirt group
+
+`sudo usermod -aG libvirt $USER`
+
+`sudo usermod -aG kvm $USER`
+
+# Verify if the user had joined the groups
+
+<img width="575" height="44" alt="image" src="https://github.com/user-attachments/assets/06003821-556d-41e1-b401-a0f2822b3cdb" />
+
+
+
