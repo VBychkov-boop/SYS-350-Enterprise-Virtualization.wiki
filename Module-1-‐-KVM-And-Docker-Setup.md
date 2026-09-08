@@ -24,23 +24,19 @@ bridge-utils virtinst virt-manager cockpit cockpit-machines`
 
 # Verify if the user had joined the groups
 
-# Download the virt-install
-
-<img width="960" height="413" alt="image" src="https://github.com/user-attachments/assets/734198e9-a19f-40c1-a867-c2d7b44dac6c" />
-
-While downloading the first time around, I had initially done the regular 40 gigs. Once I had done the +10 gigs, the virtual machine had broken. I'm unsure why but it seemed to work with the regular 50 gigs here.
-
-<img width="483" height="612" alt="image" src="https://github.com/user-attachments/assets/86edb55a-f41b-4ee8-b4ef-84d96d0bf322" />
+<img width="575" height="44" alt="image" src="https://github.com/user-attachments/assets/06003821-556d-41e1-b401-a0f2822b3cdb" />
 
 
+#Useful tips
 
-# Docker Install
+## Underneath is all commands to hepl with lifecycle commands.
 
-## Images vs Container
+### Start a VM
 
-A docker image is a read only template containing the application cp=ide, runtime, libraries and dependencies needed to run a container. Images are built in layers, each layer representing a set of file system changes. Images are immutable- once built, they do not changed
+`virsh start victoria-server`
 
+### Starting a VM
 
-
+`virsh star
 
 
