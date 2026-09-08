@@ -35,8 +35,12 @@ bridge-utils virtinst virt-manager cockpit cockpit-machines`
 
 `virsh start victoria-server`
 
-### Starting a VM
+**Deliverables **
+Shows the servers turning off and on again successfully.
 
-`virsh star
+<img width="862" height="612" alt="image" src="https://github.com/user-attachments/assets/caff4a13-2561-45f0-bfab-e4e9cb720a08" />
+
+
+
 
 
