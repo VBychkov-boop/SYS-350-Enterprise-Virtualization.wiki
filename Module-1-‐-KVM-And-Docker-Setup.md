@@ -102,6 +102,13 @@ Docker deliverables
 
 
 
+1. What did you like about this exercise?
+
+I enjoyed making the dockers again and config files, it feels like training a muscle.
+
+2. What did you least like about this exercise?
+
+Working with Cockpit, as I'm not used to it too much and I don't recall using it for any classes yet. However, it was a good exercise to learn for me.
 
 
 **Commands I had used to help myself around this**
@@ -113,6 +120,15 @@ Outputs the configuration files for the virtual machine.
 
 <img width="963" height="467" alt="image" src="https://github.com/user-attachments/assets/a4dd3798-8c5f-4cb7-ba48-ef83ef9fa36f" />
 
+
+
+`sudo virt-rescue -d victoria-server`
+
+This command was used from the Libguestfs toolkit and acts like a rescue CD for virtual machine disks and storage devices. I did not use it too much as it runs on shell, and rather re-installed the virtual machine rather than messing with something I was not confident in. I did find this interesting though, and found something to search more of in my free time.
+
+<img width="1427" height="635" alt="image" src="https://github.com/user-attachments/assets/648f0c81-f93a-4adf-94da-a76f3c42acb7" />
+
+https://libguestfs.org/
 
 
 
