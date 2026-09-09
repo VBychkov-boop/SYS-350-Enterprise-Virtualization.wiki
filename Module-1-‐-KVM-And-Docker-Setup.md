@@ -33,10 +33,27 @@ bridge-utils virtinst virt-manager cockpit cockpit-machines`
 
 ### All virsh VM commands
 
-` 
-#Start a vm
-`
+ 
+Start a vm
+
 `virsh start victoria-server`
+
+Graceful shutdown ( (Sends ACPI signal, waits for guest OS to shut down)
+
+`virsh shutdown victoria-server`
+
+Force stop (equivalent to pulling the power cord) 
+
+`virsh destroy victoria-server`
+
+Suspend (pause, state saved to memory_
+
+` virsh suspend victoria-server`
+
+#Resume from suspend 
+
+`virsh resume victoria-server`
+
 
 **Deliverables **
 Shows the servers turning off and on again successfully.
