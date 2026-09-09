@@ -97,6 +97,10 @@ I had an issue during this lab is resizing my disk. My virtual machine had start
 
 <img width="795" height="407" alt="image" src="https://github.com/user-attachments/assets/36778a2f-17dd-4b8b-ba25-6e403d23dc4a" />
 
+Docker deliverables
+<img width="1092" height="901" alt="image" src="https://github.com/user-attachments/assets/a5f3cd53-be0f-4ed7-bd86-f3544df11a2b" />
+
+
 
 
 
