@@ -63,5 +63,57 @@ Shows the servers turning off and on again successfully.
 
 
 
+virt-install
+
+<img width="938" height="482" alt="image" src="https://github.com/user-attachments/assets/b289fc82-ec05-4dde-82cb-43a3fb729bf1" />
+
+
+image resize before it threw me into the hardware boot options
+
+<img width="933" height="117" alt="image" src="https://github.com/user-attachments/assets/fc08108b-e883-44fd-8552-6bb94daf3ae7" />
+
+
+Snapshots & Recovery
+
+<img width="967" height="725" alt="image" src="https://github.com/user-attachments/assets/e38b0718-4575-466a-bd65-f846fe1cb4b6" />
+
+<img width="952" height="632" alt="image" src="https://github.com/user-attachments/assets/a0a8261b-0bdb-4ebb-9162-1409bc7ae629" />
+
+
+
+
+
+
+# Commands I explored while having trouble
+
+I had an issue during this lab is resizing my disk. My virtual machine had started itself in the OVMF firmware setup. It had no been able to see the configuration files I had made initially. To confirm this, I had went into boot options to see nothing was there. 
+
+
+<img width="853" height="467" alt="image" src="https://github.com/user-attachments/assets/ab30366d-29ac-423f-bb8e-bafe8d181297" />
+
+
+<img width="795" height="407" alt="image" src="https://github.com/user-attachments/assets/71418c5d-a94e-4737-b115-71ff55661bf2" />
+
+
+<img width="795" height="407" alt="image" src="https://github.com/user-attachments/assets/36778a2f-17dd-4b8b-ba25-6e403d23dc4a" />
+
+
+
+
+**Commands I had used to help myself around this**
+
+`virsh dumpxl victoria-server | grep -A8 "<disk`
+
+Outputs the configuration files for the virtual machine.
+
+
+<img width="963" height="467" alt="image" src="https://github.com/user-attachments/assets/a4dd3798-8c5f-4cb7-ba48-ef83ef9fa36f" />
+
+
+
+
+
+
+
 
 
