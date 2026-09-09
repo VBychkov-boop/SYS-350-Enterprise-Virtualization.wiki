@@ -70,7 +70,7 @@ virt-install
 
 image resize before it threw me into the hardware boot options
 
-<img width="933" height="117" alt="image" src="https://github.com/user-attachments/assets/fc08108b-e883-44fd-8552-6bb94daf3ae7" />
+<img width="928" height="136" alt="image" src="https://github.com/user-attachments/assets/0b9739bc-ded8-4339-a25d-83b77f0effe5" />
 
 
 Snapshots & Recovery
