@@ -31,8 +31,11 @@ bridge-utils virtinst virt-manager cockpit cockpit-machines`
 
 ## Underneath is all commands to hepl with lifecycle commands.
 
-### Start a VM
+### All virsh VM commands
 
+` 
+#Start a vm
+`
 `virsh start victoria-server`
 
 **Deliverables **
