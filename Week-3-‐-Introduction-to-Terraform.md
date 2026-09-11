@@ -22,12 +22,11 @@ Run all of these commands in order. Stop running containers, and VMs before dest
 
 Remove all Docker containers, networks, volumes and images created during Module 1. This returns the Docker to a clean state so you can recreate everything with Terraform.
 
-`
-#Stop all running container
+
+`#Stop all running container
 
 docker stop $(dockerps -q)
 
 #Remove all container
 
-docker rm $(docker ps -aq)
-`
+docker rm $(docker ps -aq)`
