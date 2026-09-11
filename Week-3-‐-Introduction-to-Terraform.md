@@ -22,8 +22,20 @@ Run all of these commands in order. Stop running containers, and VMs before dest
 
 Remove all Docker containers, networks, volumes and images created during Module 1. This returns the Docker to a clean state so you can recreate everything with Terraform.
 
+First, add self to docker group. This is so you don't need to keep adding sudo.
 
-```#Stop all running container
+`sudo usermod -aG docker $USER`
+
+<img width="642" height="50" alt="image" src="https://github.com/user-attachments/assets/782fc3c6-befa-44e7-aff6-277fa0314926" />
+
+Confirm with id command
+
+<img width="965" height="140" alt="image" src="https://github.com/user-attachments/assets/586a9389-2a3e-4e16-8626-e1ee666936d3" />
+
+
+
+```
+#Stop all running container
 
 docker stop $(dockerps -q)
 
