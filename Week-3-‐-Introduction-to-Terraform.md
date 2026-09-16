@@ -42,4 +42,52 @@ docker stop $(dockerps -q)
 #Remove all container
 
 docker rm $(docker ps -aq)
+
+Nuclear option (removes everything)
+
+`docker system prune -a --volumes -f`
+
+And continue to check if it is all cleaned up
+
+<img width="790" height="400" alt="image" src="https://github.com/user-attachments/assets/59caba2e-219d-46fc-b678-5426193a0a36" />
+
+
+<img width="1073" height="861" alt="image" src="https://github.com/user-attachments/assets/e4d70788-5c42-4dc0-92da-a7fb8df503c2" />
+
+Now the docker is all cleaned up, you are ready to move on.
+
+
+## Shares Server Setup
+
+## Student name variable
+
+EVery terrforam config must include a `student_name` variable. It prefixes all recourse names an seperate sport allocations between students.
+
+* Create a working directory for the Terraform config
+
+`mkkdir -p ~/terraform-module2`
+
+`cd ~/terraform-module2`
+
+Continue to make a file inside the directory called variables.tf
+
+`nano variables.tf`
+
+<img width="773" height="324" alt="image" src="https://github.com/user-attachments/assets/9efa4ba4-8460-498c-b10c-c456af885225" />
+
+
+Continue to set your actual value in aseperate file called terraform.tfvars 
+
+`nano terraform.tfvars`
+
+<img width="853" height="246" alt="image" src="https://github.com/user-attachments/assets/3d85ef95-0d30-4fa5-b91d-1a5c5c23bdc5" />
+
+Then continue to run the Terraform commands
+
 ```
+terraform init
+terraform plan
+```
+
+
+
