@@ -92,5 +92,6 @@ terraform plan
 <img width="951" height="326" alt="image" src="https://github.com/user-attachments/assets/17a9262b-b8f4-4bc6-80e3-637c16fec15e" />
 
 
+My Configurations
 
 
