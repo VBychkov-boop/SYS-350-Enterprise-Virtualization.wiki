@@ -132,5 +132,10 @@ Continue to verify if everything works
 
 
 
+Git push
 
+<img width="818" height="281" alt="image" src="https://github.com/user-attachments/assets/c379c92f-eba9-444a-a92e-c061a8c3f000" />
+
+
+Sucesfully pushed into this REPO
 
