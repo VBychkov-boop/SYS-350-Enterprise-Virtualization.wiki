@@ -92,6 +92,45 @@ terraform plan
 <img width="951" height="326" alt="image" src="https://github.com/user-attachments/assets/17a9262b-b8f4-4bc6-80e3-637c16fec15e" />
 
 
-My Configurations
+# My Configurations
+
+My variables.tf file
+
+<img width="1262" height="616" alt="image" src="https://github.com/user-attachments/assets/b2fe40a5-f735-41ff-aff1-f4013fe0f039" />
+
+
+My terraform.tfvars file
+
+<img width="1269" height="532" alt="image" src="https://github.com/user-attachments/assets/b379ad0d-dd9d-4705-954a-5aa6f4f83bca" />
+
+My main.tf file
+
+<img width="1048" height="900" alt="image" src="https://github.com/user-attachments/assets/aaf9603a-e7bc-4a92-93ee-0948bd14a495" />
+
+
+My main-libvirt.tf
+
+<img width="1258" height="1000" alt="image" src="https://github.com/user-attachments/assets/0d04c55a-04e4-464d-a024-9b4e0924fb18" />
+
+<img width="863" height="997" alt="image" src="https://github.com/user-attachments/assets/2f29a704-c3f5-4c27-8083-2885dc39eb6a" />
+
+
+<img width="602" height="390" alt="image" src="https://github.com/user-attachments/assets/a5bd5b44-aae8-4940-a551-880dbc08f627" />
+
+
+Once all is set, run `terraform.apply`
+
+If all is good, this should be the output- without any red errors.
+
+<img width="1235" height="364" alt="image" src="https://github.com/user-attachments/assets/2c3cc517-7eb8-43f6-b28b-14bf8bd179a3" />
+
+
+
+Continue to verify if everything works
+
+<img width="1551" height="250" alt="image" src="https://github.com/user-attachments/assets/cd438642-b7dc-4a53-bac3-c18cc7f132b5" />
+
+
+
 
 
