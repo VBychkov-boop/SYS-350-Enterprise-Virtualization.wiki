@@ -61,13 +61,16 @@ Now the docker is all cleaned up, you are ready to move on.
 
 ## Student name variable
 
-EVery terrforam config must include a `student_name` variable. It prefixes all recourse names an seperate sport allocations between students.
+Every terrforam config must include a `student_name` variable. It prefixes all recourse names an seperate sport allocations between students.
 
 * Create a working directory for the Terraform config
 
 `mkkdir -p ~/terraform-module2`
 
 `cd ~/terraform-module2`
+
+
+# Terraform & libvirt
 
 Continue to make a file inside the directory called variables.tf
 
@@ -76,7 +79,7 @@ Continue to make a file inside the directory called variables.tf
 <img width="773" height="324" alt="image" src="https://github.com/user-attachments/assets/9efa4ba4-8460-498c-b10c-c456af885225" />
 
 
-Continue to set your actual value in aseperate file called terraform.tfvars 
+Continue to set your actual value in a separate file called terraform.tfvars 
 
 `nano terraform.tfvars`
 
@@ -99,6 +102,7 @@ My variables.tf file
 <img width="1262" height="616" alt="image" src="https://github.com/user-attachments/assets/b2fe40a5-f735-41ff-aff1-f4013fe0f039" />
 
 
+
 My terraform.tfvars file
 
 <img width="1269" height="532" alt="image" src="https://github.com/user-attachments/assets/b379ad0d-dd9d-4705-954a-5aa6f4f83bca" />
@@ -106,6 +110,7 @@ My terraform.tfvars file
 My main.tf file
 
 <img width="1048" height="900" alt="image" src="https://github.com/user-attachments/assets/aaf9603a-e7bc-4a92-93ee-0948bd14a495" />
+
 
 
 My main-libvirt.tf
@@ -116,6 +121,25 @@ My main-libvirt.tf
 
 
 <img width="602" height="390" alt="image" src="https://github.com/user-attachments/assets/a5bd5b44-aae8-4940-a551-880dbc08f627" />
+
+
+Exaplanations
+
+`libvirt_network` replaces the old virsh net-define and virsh net-start workflow. It defined a NAT worked with a DHCP range, so VMs get IPs automativally.
+
+
+`libvirt_pool` replaces `virsh pool-define-as`. This is the storage pool where disk images live which is `/var/lib/libvirt/images` , which explicitly ownership permissions so QEMU can actually read it.
+
+
+`libvirt_vbolume` (Which there are 2 of)
+ 
+- One is for the Ubuntu cloud image, which is downloaded from the Ubtuntu cloud-images URL.
+
+- One for the actual VM disk, which uses `backing_stor`e to reference the base image.
+
+- `libvirt_domain` This is the VM itself, which defines the memory, vCPUS, disk, network interface and VNC graphics.
+
+
 
 
 Once all is set, run `terraform.apply`
@@ -132,10 +156,28 @@ Continue to verify if everything works
 
 
 
-Git push
+# Git push
 
 <img width="818" height="281" alt="image" src="https://github.com/user-attachments/assets/c379c92f-eba9-444a-a92e-c061a8c3f000" />
 
 
 Sucesfully pushed into this REPO
+
+
+
+
+
+
+
+# My troubleshooting issues within this lab
+
+
+* Duplicate provider block error
+
+- I initially had a seperate terrform required_provers block in `main.tf` AND `main-libvirt.tf` I found out then Terraform merges _all_ .tf files in a directory into one module, so having two providers blocks gave me an error. I fixed it by combining both providers for docker and libvirt into one block, in `main.tf` , and removed it from the `main-libvirt.tf`
+
+
+- Authentication with GIT I had the most trouble with. I had forgotten that Github takes token for pushes instead of passwords, so I ended up making a token.
+
+With that being said, it still gave me trouble with tokens, and got a 403 error. A 403 Github error means that Github recognizes who you are, but the local machine is presenting credentials that do not have write access to that specific repos. i went into token settings, chose the correct repository, and add "Contents: Read and write" permissions, before it would authorized a push. Once that was set, I had no issues.
 
