@@ -243,4 +243,43 @@ output "vnc_display" {
 ```
 
 
+After this, you should have a pretty big block all ready to apply. 
+
+The command `terraform plan -var "student_name=victoria" will give you the resource actions and a list of everything that Terraform will apply once you run apply.
+
+<img width="1636" height="955" alt="image" src="https://github.com/user-attachments/assets/3677cea4-1317-4a67-958e-80e459e64389" />
+
+
+After this, you should run `terraform apply -var "student_name=victoria"
+
+This will give you again, a list of all actions that are going to be performed. It will prompt you if you want to proceed. You should enter "yes"
+
+<img width="978" height="922" alt="image" src="https://github.com/user-attachments/assets/e780111f-b0d1-458e-b708-8f0142f9af99" />
+
+
+
+
+
+
+
+# Troubleshooting
+
+* One issue I had during this specific lab was the disk space. I ended up running the apply command before giving myself more space. It had been downloading about 50 minutes before it had stopped, saying there was no more disk space.
+
+<img width="986" height="1074" alt="image" src="https://github.com/user-attachments/assets/2b8bcbef-37a8-4baf-90dd-e2d0ade04d89" />
+
+
+<img width="1568" height="533" alt="image" src="https://github.com/user-attachments/assets/822659c6-7b56-483c-94f4-65a573cd78ad" />
+
+After that, I noticed a new log within the files. There was an errored tf file within the directory now.
+
+<img width="990" height="86" alt="image" src="https://github.com/user-attachments/assets/61d5c72a-d5a0-416a-a68e-850e3f61c401" />
+
+
+It had nothing within the file, so I ended up removing it.
+
+For more space, I ran the command:
+
+`sudo lvextend -l +100%FREE /dev/mapper/ubuntu--vg--1-ubuntu--lv 2>&1 && sudo resize2fs /dev/mapper/ubuntu--vg--1-ubuntu--lv`
+
 
