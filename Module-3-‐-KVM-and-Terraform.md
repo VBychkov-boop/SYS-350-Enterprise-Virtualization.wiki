@@ -1,6 +1,6 @@
 # Prebuilt qcow2 Image
 
-Istead of downloading ISOs and running installers, this module uses pre-built qcow2 images. A qcow2 file
+Instead of downloading ISOs and running installers, this module uses pre-built qcow2 images. A qcow2 file
 is a complete VM disk image. It boots immediately with no installation step. The OS, drivers, user accounts,
 and default configuration are already baked in.
 
