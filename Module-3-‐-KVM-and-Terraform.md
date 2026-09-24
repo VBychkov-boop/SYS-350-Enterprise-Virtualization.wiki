@@ -283,3 +283,8 @@ For more space, I ran the command:
 `sudo lvextend -l +100%FREE /dev/mapper/ubuntu--vg--1-ubuntu--lv 2>&1 && sudo resize2fs /dev/mapper/ubuntu--vg--1-ubuntu--lv`
 
 
+
+# Plan & Apply
+
+Ran `terraform plan` and it had taken about an hour to fully copy. 
+
