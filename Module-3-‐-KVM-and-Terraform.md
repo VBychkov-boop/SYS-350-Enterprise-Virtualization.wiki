@@ -294,6 +294,39 @@ Ran `terraform plan` and it had taken about an hour to fully copy.
 
 # VM Boot and Access
 
-I had rebooted the VM to keep it in a healthy state. 
+I had rebooted the VM to keep it in a healthy state. I used `virsh list --all` with showed that victoria-dc1 was shut off after apply had completed, so I started it manually using `virsh start victoria-dc1`.
+
+I had issues with the RDP connection attempt. I could not connect to it with ssh, as I got consistent errors with them. 
+
+<img width="810" height="672" alt="image" src="https://github.com/user-attachments/assets/bd50934f-ccb6-489d-b0ff-4ac42b414125" />
+
+I went with using virt-viewer. 
+
+
+## What is virt-viewer?
+
+Virt viewer is a software tool that is used to display the graphical console of a VM. It is an open source software.
+
+
+Once downloaded, confirm what your Spice port is. It is able to change when the VM reboots.
+
+With `virsh domdisplay victoria-dc1` you will be able to see your spice port
+
+<img width="711" height="431" alt="image" src="https://github.com/user-attachments/assets/e32f4591-5b81-4b7e-90e3-cf11875b0805" />
+
+Once you have this, open remote viewer from the Start menu, and when it asks for a connection address, you put in your Spice address. In my case, I would put `spice://localhost:5901`
+
+<img width="257" height="505" alt="image" src="https://github.com/user-attachments/assets/a7c663e7-c886-44b8-b333-28647bc09e94" />
+
+After that you just hit "connect".
+
+
+
+
+
+
+
+
+
 
 
