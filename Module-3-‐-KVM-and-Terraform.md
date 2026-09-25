@@ -320,13 +320,34 @@ Once you have this, open remote viewer from the Start menu, and when it asks for
 
 After that you just hit "connect".
 
+**In order to have successful connection, you must connect with both ports.**
+
+<img width="819" height="21" alt="image" src="https://github.com/user-attachments/assets/3477125e-35f8-4836-a5f4-29b16a6bbaee" />
 
 
 
 
+<img width="1758" height="808" alt="image" src="https://github.com/user-attachments/assets/9ddb9076-4d8e-4235-adc0-9f3d94bc1259" />
+
+
+A successful login looks like this.
+
+After more investigation, the remote desktop option is disabled. 
 
 
 
+You can enter 7 from the main menu, and it will prompt if you want to enable the Remote Desktop. Choose to enable,  and I went for 1 under this option.
+
+<img width="941" height="495" alt="image" src="https://github.com/user-attachments/assets/092731f9-2cac-48ec-9807-3bdcbce12f1b" />
+
+
+
+Once this is done, open RDP.
+ 
+
+Enter  the credentials 
+
+<img width="389" height="395" alt="image" src="https://github.com/user-attachments/assets/28fa7577-fd51-47f5-bb4b-9595f7d7903b" />
 
 
 
