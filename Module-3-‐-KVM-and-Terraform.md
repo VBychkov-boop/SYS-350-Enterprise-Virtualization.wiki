@@ -292,3 +292,8 @@ Ran `terraform plan` and it had taken about an hour to fully copy.
 <img width="1102" height="486" alt="image" src="https://github.com/user-attachments/assets/c8943b52-f0a8-41a4-a970-3a86c49cf360" />
 
 
+# VM Boot and Access
+
+I had rebooted the VM to keep it in a healthy state. 
+
+
