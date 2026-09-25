@@ -350,4 +350,8 @@ Enter  the credentials
 <img width="389" height="395" alt="image" src="https://github.com/user-attachments/assets/28fa7577-fd51-47f5-bb4b-9595f7d7903b" />
 
 
+Once you hit enter, you get into a new menu with the VM there. Since you are logged in through Administrator with RDP, you do not need to enter credentials within the VM.
+
+<img width="1486" height="658" alt="image" src="https://github.com/user-attachments/assets/b7092cdd-7685-4f72-9585-83a72ec2f763" />
+
 
