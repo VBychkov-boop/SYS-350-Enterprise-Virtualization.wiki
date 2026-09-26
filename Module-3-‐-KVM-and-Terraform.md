@@ -256,8 +256,9 @@ This will give you again, a list of all actions that are going to be performed. 
 
 <img width="978" height="922" alt="image" src="https://github.com/user-attachments/assets/e780111f-b0d1-458e-b708-8f0142f9af99" />
 
+## Terrform Init
 
-
+<img width="783" height="330" alt="image" src="https://github.com/user-attachments/assets/a45f80fa-e763-41f7-90f0-b190244126d9" />
 
 
 
