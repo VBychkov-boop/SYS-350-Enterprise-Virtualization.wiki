@@ -362,3 +362,42 @@ Once you hit enter, you get into a new menu with the VM there. Since you are log
 <img width="1486" height="658" alt="image" src="https://github.com/user-attachments/assets/b7092cdd-7685-4f72-9585-83a72ec2f763" />
 
 
+
+# Git push
+
+<img width="1133" height="242" alt="image" src="https://github.com/user-attachments/assets/5733ea03-3f11-46a5-ab5b-55c16651b641" />
+
+
+Git push is completed and successful.
+
+# Terraform destroy
+
+
+Run `terraform init` along with `terraform state list`
+
+<img width="1120" height="389" alt="image" src="https://github.com/user-attachments/assets/a682541d-73b6-4a24-99a9-3ba2979aee1a" />
+
+
+The `state list` command confirms that terraform_data.disk and libvirt_domain.windows_server is in there. 
+
+## Running destroy
+
+Running `terraform destroy` will first give you a lost of everything about to be destroyed. It will also prompt you similarly to before, and you will type out yes to confirm the destroy.
+
+
+<img width="832" height="142" alt="image" src="https://github.com/user-attachments/assets/9651ed50-7167-4a58-8ef6-c8f21a4b7af0" />
+
+
+For confirmation, run `sudo virsh list --all`. 
+
+
+<img width="1234" height="253" alt="image" src="https://github.com/user-attachments/assets/9f148a34-28e4-4a74-9ace-663982860b6f" />
+
+
+What did you like most about this exercise?
+
+I enjoyed opening the VM, and playing around with it and getting to fix the RDP issue.
+
+What did you like least about the excercise?
+
+I was pretty neutral on this lab but if I had to choose, playing around with the configuration files.
