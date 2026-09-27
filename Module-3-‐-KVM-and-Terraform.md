@@ -243,6 +243,12 @@ output "vnc_display" {
 ```
 
 
+Right after writing all your files, run `terraform init`. You should be running this anything there is a new projectm add or update a provider on the cofiguration files, or when you add or modify a block.
+
+<img width="997" height="270" alt="image" src="https://github.com/user-attachments/assets/f1274196-7384-4514-b612-d9b17da1ab04" />
+
+
+
 After this, you should have a pretty big block all ready to apply. 
 
 The command `terraform plan -var "student_name=victoria" will give you the resource actions and a list of everything that Terraform will apply once you run apply.
