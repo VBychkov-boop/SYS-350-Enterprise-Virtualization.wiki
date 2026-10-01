@@ -270,6 +270,9 @@ Continue with `curl http:/localhost:8083` , but it should be with whatever port 
 
 <img width="1289" height="124" alt="image" src="https://github.com/user-attachments/assets/5d1d29de-cb39-4708-afdb-beb0f4b1d6fe" />
 
+# Scaling to 10 containers
+
+
 
 
 
