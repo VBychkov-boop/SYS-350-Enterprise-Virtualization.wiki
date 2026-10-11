@@ -275,6 +275,16 @@ Continue with `curl http:/localhost:8083` , but it should be with whatever port 
 
 
 
+After these steps, check if the containers are up after applying with ` docker ps --filter "name-victoria-web-"
+<img width="1297" height="420" alt="image" src="https://github.com/user-attachments/assets/0b7f1470-4fa4-4143-8933-0bf4c49cc095" />
+
+
+You can also check with, `for port in $(seq 8083 8092); do curl 0s htttp://localhost` to see if they all connected to MySQL.
+
+<img width="955" height="210" alt="image" src="https://github.com/user-attachments/assets/089501bb-b068-4aae-ad39-5390eb2c92c3" />
+
+
+
 
 
 
