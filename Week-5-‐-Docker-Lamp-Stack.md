@@ -273,6 +273,27 @@ Continue with `curl http:/localhost:8083` , but it should be with whatever port 
 # Scaling to 10 containers
 
 
+With scaling, you need to make 3 changes. You need to add a web_count variable, and also update the web container in `main.tf`
+
+
+## Add the web_count variable.
+
+```variable "web_count" {
+  description = "Number of web containers to deploy"
+  type        = number
+  default     = 1
+}
+```
+
+## Set web_count in terraform.tfvars
+
+```student_name = "victoria"
+web_port     = 8083
+web_count    = 1
+```
+
+
+
 
 
 After these steps, check if the containers are up after applying with ` docker ps --filter "name-victoria-web-"
