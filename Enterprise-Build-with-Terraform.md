@@ -337,8 +337,9 @@ resource "docker_container" "service" {
 }
 ```
 
-## Add Gitea into `terraform.tfvars`
+## Add Gitea into `terraform.tfvars
 
+```
 services = {
   gitea = {
     image   = "gitea/gitea:latest"
