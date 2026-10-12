@@ -274,3 +274,116 @@ Here is what your main.tf block should look like after adding all these new bloc
 <img width="956" height="991" alt="image" src="https://github.com/user-attachments/assets/5e599c04-65e5-4ec5-a763-f20d71731020" />
 
 
+# `terraform.tfvars`
+
+Opem terraform.tfvars and add, 
+
+```
+student_name = "victoria"
+
+networks   = ["devops", "internal", "web"]
+corp_octet = 51
+```
+
+I am using `corp_octet = 51` here as I am student B, so it will not clash with my partners.
+
+
+<img width="1079" height="253" alt="image" src="https://github.com/user-attachments/assets/4e1f12fd-ff09-433e-be54-9420b0d06937" />
+
+
+After all this, continue to run `terraform validate` to make sure the configuration is actually valid.
+
+A successful return will look like this:
+
+<img width="511" height="48" alt="image" src="https://github.com/user-attachments/assets/baf90957-308f-4675-835f-edb8cb69800d" />
+
+
+
+# Docker Networks and Gitea
+
+## Append `docker_network` resource into `main.tf`
+
+resource "docker_network" "segment" {
+  for_each = toset(var.networks)
+
+  name   = "${var.student_name}-${each.value}-net"
+  driver = "bridge"
+}
+
+## Append the `docker_container` into `main.tf`
+
+```
+resource "docker_container" "service" {
+  for_each = var.services
+
+  name  = "${var.student_name}-${each.key}"
+  image = each.value.image
+
+  networks_advanced {
+    name = "${var.student_name}-${each.value.network}-net"
+  }
+
+  dynamic "ports" {
+    for_each = each.value.ports
+    content {
+      internal = ports.value.internal
+      external = ports.value.external
+    }
+  }
+
+  env = [for k, v in each.value.env : "${k}=${v}"]
+
+  restart = "unless-stopped"
+}
+```
+
+## Add Gitea into `terraform.tfvars`
+
+services = {
+  gitea = {
+    image   = "gitea/gitea:latest"
+    network = "devops"
+    ports = [
+      { internal = 3000, external = 4000 }
+    ]
+  }
+}
+```
+
+`external = 4000` is the student B port.
+
+
+Continue with plan and apply.
+
+With plan, you should see 4 sources to add. 
+
+<img width="1269" height="238" alt="image" src="https://github.com/user-attachments/assets/205d5cfd-26ff-4753-b0c6-078540f2dce8" />
+
+
+If everything looks good, proceed with `terraform apply`
+
+
+It will prompt you to confirm with the apply, and you can type yes. 
+
+<img width="1107" height="204" alt="image" src="https://github.com/user-attachments/assets/4b0569a8-ac5f-4f99-b5e0-97db7fc75aad" />
+
+
+### Verification
+
+Check for the containers running with:
+
+`docker ps ~-format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"`
+
+You should see gittea up and running now
+
+<img width="1023" height="108" alt="image" src="https://github.com/user-attachments/assets/a463f168-f74f-4183-9d19-837f7d7861fd" />
+
+
+Verify that all 3 networks are there:
+
+`docker network ls --filter name=victoria`
+
+<img width="898" height="118" alt="image" src="https://github.com/user-attachments/assets/db6f7651-d9ce-4ff9-8d5a-b8394719f2f0" />
+
+
+
