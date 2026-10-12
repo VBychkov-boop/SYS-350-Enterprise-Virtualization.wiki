@@ -386,4 +386,63 @@ Verify that all 3 networks are there:
 <img width="898" height="118" alt="image" src="https://github.com/user-attachments/assets/db6f7651-d9ce-4ff9-8d5a-b8394719f2f0" />
 
 
+# Wordpress and MySQL
+
+Update the `services` block within `terraform.tfvars` to add MySQL and Wordpress with Gitea.
+
+This is what it should look like after updating it: 
+
+
+<img width="451" height="669" alt="image" src="https://github.com/user-attachments/assets/7e6a3b74-d14b-4774-bc63-286c2484f9c9" />
+
+
+After the change, save it and then run `terraform apply.`
+
+It should confirm with 2 to add the new services with MySQL and Wordpress added. 
+
+<img width="1134" height="272" alt="image" src="https://github.com/user-attachments/assets/dc97468c-f27d-4bd7-bfe4-e5a3937052c9" />
+
+Confirm with:
+
+`docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"`
+
+<img width="919" height="157" alt="image" src="https://github.com/user-attachments/assets/103eaf42-b142-4f7e-b8bf-4d5a61702050" />
+
+
+# Apply the pattern to the remaining services
+
+Use the same pattern to add a couple of more service. Add it into `terraform.tfvars`
+
+
+<img width="707" height="507" alt="image" src="https://github.com/user-attachments/assets/a2e75bbe-2626-42df-ad54-53d7b7b770e0" />
+
+Since I am student B, instead of running them om ports 3001-3007, I am using 4001-4007
+
+
+Run `terraform apply` and there will be 4 to add now.
+
+<img width="1240" height="679" alt="image" src="https://github.com/user-attachments/assets/81fdaeb1-0869-4284-932e-9e73f88479a0" />
+
+
+Verify again:
+
+<img width="881" height="223" alt="image" src="https://github.com/user-attachments/assets/4c8465f4-ee8a-4e98-9629-f5d9af1db1d1" />
+
+# Uptime Kuma & Portainer
+
+For my two self hosted apps, I chose Uptime Kuma and Portainer.
+
+* Uptime Kuma is a service monitoring dashboards, and you can add all other services to watch the status in real time. I can use it to monitor Gitea, Wordpress, and whatever other service.  
+
+* Portainer is a full Docker management UI, so I can see and manage all containers from a browser instead of the command line.
+
+
+Add them under the `services` map within `terraform.tfvars` , but before the closing } of the map/
+
+<img width="787" height="322" alt="image" src="https://github.com/user-attachments/assets/b1b15642-263c-47ec-9d88-d41d13ad73d3" />
+
+
+Save it, then run `terraform apply`, and it'll prompt 2 to add.
+
+<img width="684" height="132" alt="image" src="https://github.com/user-attachments/assets/9d7465f0-c4d4-4517-b6d4-04a24b607fa5" />
 
