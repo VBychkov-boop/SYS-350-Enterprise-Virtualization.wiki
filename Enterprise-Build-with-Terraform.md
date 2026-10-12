@@ -447,3 +447,245 @@ Save it, then run `terraform apply`, and it'll prompt 2 to add.
 
 <img width="684" height="132" alt="image" src="https://github.com/user-attachments/assets/9d7465f0-c4d4-4517-b6d4-04a24b607fa5" />
 
+
+
+# KVM VMs and Clout-Init
+
+In `main.tf`, add the following:
+
+```
+resource "libvirt_network" "corp" {
+  name      = "${var.student_name}-corp-lan"
+  autostart = true
+  forward = {
+    mode = "nat"
+  }
+  ips = [{
+    address = "192.168.${var.corp_octet}.1"
+    prefix  = 24
+    family  = "ipv4"
+    dhcp = {
+      ranges = [{
+        start = "192.168.${var.corp_octet}.100"
+        end   = "192.168.${var.corp_octet}.254"
+      }]
+    }
+  }]
+}
+```
+
+Append the TLS keypair resource
+
+```
+resource "tls_private_key" "deploy" {
+  algorithm = "ED25519"
+}
+
+output "deploy_private_key_pem" {
+  value     = tls_private_key.deploy.private_key_pem
+  sensitive = true
+}
+```
+
+Append the clout-init disk and Ubuntu volumes
+
+```
+resource "libvirt_cloudinit_disk" "init" {
+  for_each = { for k, v in local.vms : k => v if v.cloud_init }
+
+  name = "${each.key}-cloudinit.iso"
+
+  user_data = templatefile("${path.module}/cloud-init-server.yaml", {
+    hostname       = each.key
+    student_name   = var.student_name
+    ssh_public_key = tls_private_key.deploy.public_key_openssh
+  })
+
+  meta_data = yamlencode({
+    instance-id    = "${each.key}-cloudinit"
+    local-hostname = each.key
+  })
+}
+
+resource "libvirt_volume" "ubuntu_base" {
+  for_each = { for k, v in local.vms : k => v if v.cloud_init }
+
+  name = "${each.key}-base.qcow2"
+  pool = "default"
+  target = {
+    format = { type = "qcow2" }
+  }
+  create = {
+    content = {
+      url = each.value.image
+    }
+  }
+}
+
+resource "libvirt_volume" "vm_disk" {
+  for_each = { for k, v in local.vms : k => v if v.cloud_init }
+
+  name     = "${each.key}.qcow2"
+  pool     = "default"
+  capacity = 21474836480
+  target = {
+    format = { type = "qcow2" }
+  }
+  backing_store = {
+    path   = libvirt_volume.ubuntu_base[each.key].path
+    format = { type = "qcow2" }
+  }
+}
+```
+
+Append the Windows domain resource
+
+```
+resource "libvirt_domain" "windows" {
+  for_each = { for k, v in local.vms : k => v if v.uefi }
+
+  name        = each.key
+  memory      = each.value.memory
+  memory_unit = "KiB"
+  vcpu        = each.value.vcpu
+  type        = "kvm"
+  autostart   = true
+  running     = true
+
+  features = {
+    acpi = true
+    apic = {}
+    smm  = { state = "on" }
+  }
+
+  os = {
+    type         = "hvm"
+    type_arch    = "x86_64"
+    type_machine = "q35"
+    firmware     = "efi"
+    loader       = each.value.loader
+    loader_readonly = "yes"
+    loader_type  = "pflash"
+    loader_format = "raw"
+    nv_ram = {
+      nv_ram          = "/var/lib/libvirt/qemu/nvram/${each.key}_VARS.fd"
+      template        = each.value.nvram_tmpl
+      template_format = "raw"
+      format          = "raw"
+    }
+    boot_devices = [{ dev = "hd" }]
+  }
+
+  devices = {
+    disks = [{
+      source = {
+        file = {
+          file = "/var/lib/libvirt/images/${each.key}.qcow2"
+        }
+      }
+      driver = { type = "qcow2" }
+      target = {
+        dev = each.value.disk_dev
+        bus = each.value.disk_bus
+      }
+    }]
+    interfaces = [{
+      model = { type = each.value.nic }
+      source = {
+        network = { network = libvirt_network.corp.name }
+      }
+    }]
+    graphics = [{
+      vnc = { auto_port = true }
+    }]
+    serials   = [{ type = "pty" }]
+    consoles  = [{
+      type   = "pty"
+      target = { type = "serial", port = 0 }
+    }]
+  }
+
+  depends_on = [terraform_data.windows_disk]
+}
+```
+
+Append the Ubuntu Domain Resource
+
+```
+resource "libvirt_domain" "ubuntu" {
+  for_each = { for k, v in local.vms : k => v if v.cloud_init }
+
+  name        = each.key
+  memory      = each.value.memory
+  memory_unit = "KiB"
+  vcpu        = each.value.vcpu
+  type        = "kvm"
+  autostart   = true
+  running     = true
+
+  features = {
+    acpi = true
+    apic = {}
+  }
+
+  os = {
+    type         = "hvm"
+    type_arch    = "x86_64"
+    type_machine = "q35"
+    boot_devices = [{ dev = "hd" }]
+  }
+
+  devices = {
+    disks = [
+      {
+        source = {
+          volume = {
+            pool   = "default"
+            volume = libvirt_volume.vm_disk[each.key].name
+          }
+        }
+        driver = { type = "qcow2" }
+        target = {
+          dev = each.value.disk_dev
+          bus = each.value.disk_bus
+        }
+      },
+      {
+        source = {
+          file = {
+            file = libvirt_cloudinit_disk.init[each.key].path
+          }
+        }
+        target = {
+          dev = "sdb"
+          bus = "sata"
+        }
+        device = "cdrom"
+      }
+    ]
+    interfaces = [{
+      model = { type = each.value.nic }
+      source = {
+        network = { network = libvirt_network.corp.name }
+      }
+    }]
+    graphics = [{
+      vnc = { auto_port = true }
+    }]
+    serials  = [{ type = "pty" }]
+    consoles = [{
+      type   = "pty"
+      target = { type = "serial", port = 0 }
+    }]
+  }
+
+  depends_on = [
+    libvirt_volume.vm_disk,
+    libvirt_cloudinit_disk.init
+  ]
+}
+```
+
+
+After all of those are added, run `terraform validate`
+
