@@ -323,7 +323,18 @@ Run `terraform plan` for as usual, and then check to see what will be destroyed 
 <img width="1108" height="564" alt="image" src="https://github.com/user-attachments/assets/0692d725-6340-4d3a-bcdb-8795864def9e" />
 
 
-Check with ``docker ps --filter "-name=victoria-web-" to see there is only one now
+Check with ``docker ps --filter -name=victoria-web-`` to see there is only one now
+
+# Teardown
+
+Run `terraform destroy` to clean up.
+
+
+Continue to check after the destroy for the cleanup 
+
+
+<img width="1135" height="241" alt="image" src="https://github.com/user-attachments/assets/d82e383f-fe02-48a3-a75b-f7f136741802" />
+
 
 
 
