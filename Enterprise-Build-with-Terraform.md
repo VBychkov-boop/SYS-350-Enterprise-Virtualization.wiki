@@ -511,6 +511,58 @@ virsh domifaddr victoria-ubuntu-srv   # 192.168.51.142
 
 All 9 services confirmed accessible in browser. SSH into Ubuntu VM confirmed as `ubuntu` user.
 
+
+
+# Opened on browsers
+
+## wordpress
+
+<img width="1713" height="992" alt="image" src="https://github.com/user-attachments/assets/9a74cb6c-47d8-4d8a-9080-ff5e78058abf" />
+
+
+## Portainer
+
+<img width="1918" height="964" alt="image" src="https://github.com/user-attachments/assets/148a83d6-ef3f-4036-9507-e144d527811b" />
+
+
+## Gitea
+
+<img width="1841" height="672" alt="image" src="https://github.com/user-attachments/assets/1da1aa1a-170a-41c2-a1fc-791f7fe5c057" />
+
+
+## PrivateBin
+
+<img width="1358" height="686" alt="image" src="https://github.com/user-attachments/assets/2d91803b-5ed4-4f47-b5a6-9847fbfe6fb3" />
+
+
+## Uptime Kuma
+
+<img width="1901" height="972" alt="image" src="https://github.com/user-attachments/assets/925bafe1-d316-4200-bf82-0cec00c7a12f" />
+
+
+## VaultWarden
+
+<img width="1501" height="704" alt="image" src="https://github.com/user-attachments/assets/a38530e5-1f05-4590-b6bd-82863afcebf6" />
+
+
+## Draw.io
+
+<img width="1366" height="975" alt="image" src="https://github.com/user-attachments/assets/26da2843-2c43-4f50-ac53-4476aa2e4355" />
+
+## StirlingPDF
+
+<img width="1442" height="840" alt="image" src="https://github.com/user-attachments/assets/0abb4633-5a9c-4acb-a664-4f81fbf6ad99" />
+
+
+
+
+
+
+
+
+
+
+
 ---
 
 # Troubleshooting
@@ -557,3 +609,6 @@ Newer version of Portainer requires a setup token on first install. Retrieved fr
 ```bash
 docker logs victoria-portainer 2>&1 | grep -i "token"
 ```
+
+
+Af
