@@ -447,245 +447,113 @@ Save it, then run `terraform apply`, and it'll prompt 2 to add.
 
 <img width="684" height="132" alt="image" src="https://github.com/user-attachments/assets/9d7465f0-c4d4-4517-b6d4-04a24b607fa5" />
 
+## Services deployed
+
+| Service | Network | External Port |
+|---|---|---|
+| Gitea | devops | 4000 |
+| Draw.io | devops | 4001 |
+| Vaultwarden | internal | 4002 |
+| StirlingPDF | internal | 4003 |
+| PrivateBin | internal | 4004 |
+| MySQL | web | 4006 |
+| WordPress | web | 4007 |
+| Uptime Kuma | devops | 4008 |
+| Portainer | devops | 4009 |
 
 
-# KVM VMs and Clout-Init
+# KVM Virtual Machines
 
-In `main.tf`, add the following:
+## libvirt resources added to main.tf
 
-```
-resource "libvirt_network" "corp" {
-  name      = "${var.student_name}-corp-lan"
-  autostart = true
-  forward = {
-    mode = "nat"
+- `libvirt_network` — NAT network `victoria-corp-lan` at `192.168.51.0/24`
+- `tls_private_key` — ED25519 SSH keypair for cloud-init injection
+- `libvirt_cloudinit_disk` — cloud-init ISO built from `cloud-init-server.yaml` template
+- `libvirt_volume` (base + overlay) — Ubuntu backing store with per-VM overlay disk
+- `terraform_data` with `local-exec` — copies Windows qcow2 to libvirt images dir
+- `libvirt_domain` (Windows) — UEFI, q35, e1000e NIC
+- `libvirt_domain` (Ubuntu) — BIOS, q35, virtio NIC, cloud-init attached
+
+## VMs deployed
+
+| VM | OS | vCPU | RAM | IP |
+|---|---|---|---|---|
+| victoria-win-srv | Windows Server 2025 | 2 | 2GB | DHCP |
+| victoria-ubuntu-srv | Ubuntu 26.04 | 1 | 2GB | 192.168.51.142 |
+
+## terraform.tfvars — VMs
+
+```hcl
+win_server_image_path = "/opt/images/win2k25.qcow2"
+
+vms = {
+  "victoria-win-srv" = {
+    os = "win-server"
   }
-  ips = [{
-    address = "192.168.${var.corp_octet}.1"
-    prefix  = 24
-    family  = "ipv4"
-    dhcp = {
-      ranges = [{
-        start = "192.168.${var.corp_octet}.100"
-        end   = "192.168.${var.corp_octet}.254"
-      }]
-    }
-  }]
-}
-```
-
-Append the TLS keypair resource
-
-```
-resource "tls_private_key" "deploy" {
-  algorithm = "ED25519"
-}
-
-output "deploy_private_key_pem" {
-  value     = tls_private_key.deploy.private_key_pem
-  sensitive = true
-}
-```
-
-Append the clout-init disk and Ubuntu volumes
-
-```
-resource "libvirt_cloudinit_disk" "init" {
-  for_each = { for k, v in local.vms : k => v if v.cloud_init }
-
-  name = "${each.key}-cloudinit.iso"
-
-  user_data = templatefile("${path.module}/cloud-init-server.yaml", {
-    hostname       = each.key
-    student_name   = var.student_name
-    ssh_public_key = tls_private_key.deploy.public_key_openssh
-  })
-
-  meta_data = yamlencode({
-    instance-id    = "${each.key}-cloudinit"
-    local-hostname = each.key
-  })
-}
-
-resource "libvirt_volume" "ubuntu_base" {
-  for_each = { for k, v in local.vms : k => v if v.cloud_init }
-
-  name = "${each.key}-base.qcow2"
-  pool = "default"
-  target = {
-    format = { type = "qcow2" }
-  }
-  create = {
-    content = {
-      url = each.value.image
-    }
-  }
-}
-
-resource "libvirt_volume" "vm_disk" {
-  for_each = { for k, v in local.vms : k => v if v.cloud_init }
-
-  name     = "${each.key}.qcow2"
-  pool     = "default"
-  capacity = 21474836480
-  target = {
-    format = { type = "qcow2" }
-  }
-  backing_store = {
-    path   = libvirt_volume.ubuntu_base[each.key].path
-    format = { type = "qcow2" }
+  "victoria-ubuntu-srv" = {
+    os        = "ubuntu-server"
+    memory_mb = 2048
+    vcpu      = 1
   }
 }
 ```
 
-Append the Windows domain resource
+---
 
-```
-resource "libvirt_domain" "windows" {
-  for_each = { for k, v in local.vms : k => v if v.uefi }
+# Verification
 
-  name        = each.key
-  memory      = each.value.memory
-  memory_unit = "KiB"
-  vcpu        = each.value.vcpu
-  type        = "kvm"
-  autostart   = true
-  running     = true
-
-  features = {
-    acpi = true
-    apic = {}
-    smm  = { state = "on" }
-  }
-
-  os = {
-    type         = "hvm"
-    type_arch    = "x86_64"
-    type_machine = "q35"
-    firmware     = "efi"
-    loader       = each.value.loader
-    loader_readonly = "yes"
-    loader_type  = "pflash"
-    loader_format = "raw"
-    nv_ram = {
-      nv_ram          = "/var/lib/libvirt/qemu/nvram/${each.key}_VARS.fd"
-      template        = each.value.nvram_tmpl
-      template_format = "raw"
-      format          = "raw"
-    }
-    boot_devices = [{ dev = "hd" }]
-  }
-
-  devices = {
-    disks = [{
-      source = {
-        file = {
-          file = "/var/lib/libvirt/images/${each.key}.qcow2"
-        }
-      }
-      driver = { type = "qcow2" }
-      target = {
-        dev = each.value.disk_dev
-        bus = each.value.disk_bus
-      }
-    }]
-    interfaces = [{
-      model = { type = each.value.nic }
-      source = {
-        network = { network = libvirt_network.corp.name }
-      }
-    }]
-    graphics = [{
-      vnc = { auto_port = true }
-    }]
-    serials   = [{ type = "pty" }]
-    consoles  = [{
-      type   = "pty"
-      target = { type = "serial", port = 0 }
-    }]
-  }
-
-  depends_on = [terraform_data.windows_disk]
-}
+```bash
+terraform state list       # 18 resources
+virsh list --all           # both VMs running
+virsh net-list --all       # victoria-corp-lan active
+virsh domifaddr victoria-ubuntu-srv   # 192.168.51.142
 ```
 
-Append the Ubuntu Domain Resource
+All 9 services confirmed accessible in browser. SSH into Ubuntu VM confirmed as `ubuntu` user.
 
-```
-resource "libvirt_domain" "ubuntu" {
-  for_each = { for k, v in local.vms : k => v if v.cloud_init }
+---
 
-  name        = each.key
-  memory      = each.value.memory
-  memory_unit = "KiB"
-  vcpu        = each.value.vcpu
-  type        = "kvm"
-  autostart   = true
-  running     = true
+# Troubleshooting
 
-  features = {
-    acpi = true
-    apic = {}
-  }
+## Syntax error in terraform.tfvars
+Missing closing `}` on the `services` map caused a parse error. Fixed by rewriting the file cleanly with a heredoc.
 
-  os = {
-    type         = "hvm"
-    type_arch    = "x86_64"
-    type_machine = "q35"
-    boot_devices = [{ dev = "hd" }]
-  }
-
-  devices = {
-    disks = [
-      {
-        source = {
-          volume = {
-            pool   = "default"
-            volume = libvirt_volume.vm_disk[each.key].name
-          }
-        }
-        driver = { type = "qcow2" }
-        target = {
-          dev = each.value.disk_dev
-          bus = each.value.disk_bus
-        }
-      },
-      {
-        source = {
-          file = {
-            file = libvirt_cloudinit_disk.init[each.key].path
-          }
-        }
-        target = {
-          dev = "sdb"
-          bus = "sata"
-        }
-        device = "cdrom"
-      }
-    ]
-    interfaces = [{
-      model = { type = each.value.nic }
-      source = {
-        network = { network = libvirt_network.corp.name }
-      }
-    }]
-    graphics = [{
-      vnc = { auto_port = true }
-    }]
-    serials  = [{ type = "pty" }]
-    consoles = [{
-      type   = "pty"
-      target = { type = "serial", port = 0 }
-    }]
-  }
-
-  depends_on = [
-    libvirt_volume.vm_disk,
-    libvirt_cloudinit_disk.init
-  ]
-}
+## Storage pool name mismatch
+The libvirt pool on the host is named `victoria-default`, not `default`. Fixed:
+```bash
+sed -i 's/pool\s*=\s*"default"/pool = "victoria-default"/g' ~/enterprise-build/main.tf
 ```
 
+## Ubuntu cloud image missing
+`/opt/images/ubuntu-26.04-server-cloudimg-amd64.img` was not on the host. Downloaded manually:
+```bash
+sudo wget -O /opt/images/ubuntu-26.04-server-cloudimg-amd64.img \
+  https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img
+```
 
-After all of those are added, run `terraform validate`
+## Windows disk copy hung (~60 min)
+The `sudo cp` of the 35GB `win2k25.qcow2` saturated disk I/O and caused SSH to become unresponsive. Left it to complete, reconnected, and ran `terraform apply` again to finish remaining resources.
 
+## cloud-init password and SSH access
+Multiple approaches attempted:
+1. `hashed_passwd` with `openssl passwd -6` — `$6$` interpreted as Terraform expression. Fixed with `$$` escaping, but cloud-init still ignored it.
+2. `plain_text_passwd: student` — deprecated in Ubuntu 26.04, silently ignored.
+3. `chpasswd` block with `list:` syntax — also deprecated in 26.04, silently ignored.
+4. `virt-customize --ssh-inject victoria` — failed because `victoria` user was never created by cloud-init.
+5. **Final working solution:** Generated a manual ED25519 keypair, injected it into the `ubuntu` default user with `virt-customize`, and SSHed in as `ubuntu`.
+
+```bash
+ssh-keygen -t ed25519 -f ~/enterprise-build/manual_key -N ""
+virsh destroy victoria-ubuntu-srv
+sudo virt-customize -d victoria-ubuntu-srv \
+  --password ubuntu:password:student \
+  --ssh-inject ubuntu:file:/home/victoria-adm/enterprise-build/manual_key.pub
+virsh start victoria-ubuntu-srv
+ssh -i ~/enterprise-build/manual_key ubuntu@192.168.51.142
+```
+
+## Portainer setup token
+Newer version of Portainer requires a setup token on first install. Retrieved from logs:
+```bash
+docker logs victoria-portainer 2>&1 | grep -i "token"
+```
