@@ -313,3 +313,17 @@ The command to scale it back to 1 is
 
 ``sed -i 's/web_count    = 10/web_count    = 1/' terraform.tfvars``
 
+After running this nothing will return, but check with cat on the terraform.tfvars to confirm the web_count is down to 1.
+
+<img width="606" height="72" alt="image" src="https://github.com/user-attachments/assets/99b39999-b782-4a67-8c0c-ac697ba95209" />
+
+
+Run `terraform plan` for as usual, and then check to see what will be destroyed and changes in general. It should say what is going to be changed and such, and then once you have it confirmed- run terraform apply.
+
+<img width="1108" height="564" alt="image" src="https://github.com/user-attachments/assets/0692d725-6340-4d3a-bcdb-8795864def9e" />
+
+
+Check with ``docker ps --filter "-name=victoria-web-" to see there is only one now
+
+
+
