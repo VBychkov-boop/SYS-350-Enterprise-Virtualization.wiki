@@ -305,7 +305,11 @@ You can also check with, `for port in $(seq 8083 8092); do curl 0s htttp://local
 <img width="955" height="210" alt="image" src="https://github.com/user-attachments/assets/089501bb-b068-4aae-ad39-5390eb2c92c3" />
 
 
+# Scale back to 1 
 
 
 
+The command to scale it back to 1 is
+
+``sed -i 's/web_count    = 10/web_count    = 1/' terraform.tfvars``
 
