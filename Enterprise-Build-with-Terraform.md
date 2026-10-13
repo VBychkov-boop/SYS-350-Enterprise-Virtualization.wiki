@@ -555,13 +555,20 @@ All 9 services confirmed accessible in browser. SSH into Ubuntu VM confirmed as 
 
 
 
+# NexTerm setup and SSH Connecction
+
+NexTerm is a web-based terminal manager that provides browser-accessible SSH and RDP connections. It was deployed as a Docker container on the hypervisor (cncs219) to provide centralized access to all VMs.
+
+Deployment:
+NexTerm was run manually via docker run rather than through Terraform, as it required environment variables not originally configured. The final working command was:
+```
+docker run -d --name nexterm -p 4005:6989 \
+  -e ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+  --restart unless-stopped germannewsmaker/nexterm:latest
+```
 
 
-
-
-
-
-
+<img width="1390" height="702" alt="image" src="https://github.com/user-attachments/assets/a51c47ac-f181-4733-9940-a275d2874e07" />
 
 ---
 
