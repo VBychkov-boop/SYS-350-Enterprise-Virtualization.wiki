@@ -577,11 +577,6 @@ docker run -d --name nexterm -p 4005:6989 \
 ## Syntax error in terraform.tfvars
 Missing closing `}` on the `services` map caused a parse error. Fixed by rewriting the file cleanly with a heredoc.
 
-## Storage pool name mismatch
-The libvirt pool on the host is named `victoria-default`, not `default`. Fixed:
-```bash
-sed -i 's/pool\s*=\s*"default"/pool = "victoria-default"/g' ~/enterprise-build/main.tf
-```
 
 ## Ubuntu cloud image missing
 `/opt/images/ubuntu-26.04-server-cloudimg-amd64.img` was not on the host. Downloaded manually:
