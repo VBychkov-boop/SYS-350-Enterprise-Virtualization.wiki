@@ -610,5 +610,3 @@ Newer version of Portainer requires a setup token on first install. Retrieved fr
 docker logs victoria-portainer 2>&1 | grep -i "token"
 ```
 
-
-Af
