@@ -115,7 +115,7 @@ Create a `site/` directory next to `main.tf` and write two HTML files into it:
 ```bash
 mkdir -p site
 
-site/index.html
+cat > site/index.html <<'HTML'
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><title>SYS-350 Course Site</title></head>
@@ -137,6 +137,10 @@ cat > site/error.html <<'EOF'
 </html>
 EOF
 ```
+
+<img width="869" height="447" alt="image" src="https://github.com/user-attachments/assets/55f7a382-ab27-47d6-ab73-fb5b9b82dc7a" />
+
+This shows all the verification, with the html on the website.
 
 ## Append resources to main.tf
 
@@ -274,6 +278,12 @@ aws lambda list-functions --endpoint-url http://localhost:4566
 
 DynamoDB returns `CourseItems`. Lambda returns the `items-api` function with runtime `python3.12` and state `Active`.
 
+This should be the return
+
+<img width="812" height="125" alt="image" src="https://github.com/user-attachments/assets/2e087f6d-a228-4ce8-9a78-04e50292a9f8" />
+
+
+
 ---
 
 # Lesson 6 – EC2 Instances
@@ -357,7 +367,11 @@ cat /etc/os-release | head -2
 cat /etc/hostname
 ```
 
-The instance reports `NAME="Amazon Linux"` and `VERSION="2023"`. The hostname is the container ID. Type `exit` to return.
+The instance reports `NAME="Amazon Linux"` and `VERSION="2023"` Like so: The hostname is the container ID.
+
+<img width="855" height="57" alt="image" src="https://github.com/user-attachments/assets/aa8fbdb0-46d0-414c-84cf-0d84c03e1823" />
+
+ Type `exit` to return.
 
 ---
 
@@ -467,18 +481,7 @@ terraform apply -auto-approve
 
 1 resource is added. Wait about 45 seconds for `user_data` to finish installing packages.
 
-## Why port 8080?
 
-The instance container's port 80 is already bound by floci's instance-metadata proxy (`169.254.169.254`). Apache must listen on 8080 instead. On real AWS the metadata service is not a socket inside the guest, so a real bootstrap script can keep port 80. The `sed` line patches `httpd.conf` before Apache starts.
+<img width="767" height="83" alt="image" src="https://github.com/user-attachments/assets/c8c6f5ff-1339-4fbb-bdd8-34edaff25a67" />
 
-The container also has no `systemctl` — there is no D-Bus behind it — so services are started with their absolute paths directly.
 
-## Verification
-
-```bash
-docker ps | grep ec2-i-
-docker exec <php-container-id> cat /tmp/php-ready
-docker exec <php-container-id> curl -s http://localhost:8080/
-```
-
-The marker file confirms `user_data` finished. Apache returns:
