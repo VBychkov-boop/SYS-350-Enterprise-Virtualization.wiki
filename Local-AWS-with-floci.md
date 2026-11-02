@@ -1,6 +1,6 @@
 # Module 8 Enrichment – Local AWS with floci
 
-Run real AWS services locally using Terraform and floci — no AWS account required.
+Run real AWS services locally using Terraform and floci with no AWS account required.
 
 ---
 
