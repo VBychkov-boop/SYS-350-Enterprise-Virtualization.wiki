@@ -45,6 +45,9 @@ Verify it is running:
 curl http://localhost:4566/_floci/health
 ```
 
+<img width="1911" height="228" alt="image" src="https://github.com/user-attachments/assets/72568d71-7b2d-42c5-b38d-aaa11e9baeee" />
+
+
 A healthy response returns a large JSON object with every AWS service reporting `"running"`. Port `4566` handles all AWS API calls. Port `7001` is mapped so the RDS database created in Lesson 7 is reachable from the host. The Docker socket mount is required so Lambda and RDS can launch their own containers.
 
 ---
@@ -92,7 +95,12 @@ Run `terraform init` to download the AWS provider plugin:
 terraform init
 ```
 
+
+
 A successful run reports `Terraform has been successfully initialized!`
+
+<img width="760" height="257" alt="image" src="https://github.com/user-attachments/assets/7b290b4c-ddf8-44f7-b722-73e66da9ae38" />
+
 
 `s3_use_path_style = true` is required. Without it Terraform tries to resolve bucket names as DNS hostnames, which do not exist locally. The three `skip_*` flags prevent the provider from validating credentials against real AWS.
 
@@ -107,7 +115,7 @@ Create a `site/` directory next to `main.tf` and write two HTML files into it:
 ```bash
 mkdir -p site
 
-cat > site/index.html <<'EOF'
+site/index.html
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><title>SYS-350 Course Site</title></head>
