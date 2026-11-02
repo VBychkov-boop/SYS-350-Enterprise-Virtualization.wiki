@@ -64,7 +64,7 @@ override.tf.json
 *_override.tf.jso
 ```
 
-Create the gitignore before your first apply. This is so that it is kept student specifici, and generated files out of Git.
+Create the gitignore before your first apply. This is so that it is kept student specific, and generated files out of Git.
 
 
 Continue to run `terraform init` once. This downloads both provider plugins, and creates the lockfile.
@@ -80,7 +80,7 @@ With Phase 2, we can continue to add new variable and locals onto main.tf. These
 
 ## Services variable
 
-This variable is for the Docker services on the host. You can just paste it and add it onto the main.tf file.
+This variable is for the Docker services on the host.
 
 ```
 # main.tf: Phase 2, variables and locals
@@ -101,7 +101,7 @@ default = {}
 
 ## The vms Variable
 
-Each key in the `vms` variable is a full domain name, and yuou need to prefix it with your student name in `tfvars`. The `os field` sellects an OS profile pulled from locals. Memory and vCPU are optional overrides.
+Each key in the `vms` variable is a full domain name, and you need to prefix it with your student name in `tfvars`. The `os field` sellects an OS profile pulled from locals. Memory and vCPU are optional overrides.
 
 ```
 variable "vms" {
