@@ -324,3 +324,74 @@ Three things in this lab differ from a production pipeline:
 - **State** lives on the runner's disk and disappears with the VM. Real pipelines use a remote backend like an S3 bucket with a DynamoDB lock table.
 - **Credentials** are dummy strings in the workflow file. Real pipelines use GitHub secrets or short-lived OIDC tokens — never keys committed to git.
 - **Apply** runs on every push. Real pipelines gate apply behind branch protection and required reviews so only reviewed, merged code reaches production.
+
+
+# Red Log Reading – Beats 1, 2, 3, and 5
+
+## Beat 1 – Formatting
+
+Broke `main.tf` by removing spaces around `=` on the bucket line. The Check formatting step went red and named the file.
+
+```bash
+# Broke this line:
+bucket="${var.student_name}-course-website"
+
+# Fixed with:
+terraform fmt main.tf
+```
+
+<img width="701" height="82" alt="image" src="https://github.com/user-attachments/assets/ba973b88-b79f-4594-88af-8f2bfe6baf82" />
+
+
+## Beat 2 – Validation
+
+Changed `var.student_name` to `var.student_nam` in `main.tf`. The Validate configuration step went red with a reference to an undeclared variable.
+
+[screenshot: Beat 2 red run - Validate configuration step expanded]
+
+## Beat 3 – Missing skip flag
+
+Deleted `skip_requesting_account_id = true` from the provider block. The Plan step went red with an STS credentials error — the provider tried to contact real AWS to verify the dummy credentials.
+
+[screenshot: Beat 3 red run - Plan step expanded showing STS error]
+
+## Beat 5 – Missing env block
+
+Removed the job-level `env:` block from the workflow. The Verify S3 website step went red because `TF_VAR_student_name` was unset, so the curl URL expanded with an empty bucket name. Each `run:` step is a fresh shell, so variables must live in the job-level `env:` block to be available across all steps.
+
+[screenshot: Beat 5 red run - Verify S3 website step expanded]
+
+---
+
+# Branch Filter Experiment
+
+Pushed an empty commit to `main` — no run appeared in the Actions tab at all. Then pushed the same commit to `cicd-floci` and a run started immediately. The `branches: [cicd-floci]` filter in the `on:` block is what controls this. `push.branches` reads the branch being pushed to, and `pull_request.branches` reads the target branch of the PR.
+
+[screenshot: Actions tab showing no run for the main push]
+
+---
+
+# Pull Request Flow
+
+Created a feature branch off `cicd-floci`, edited the paragraph text in `site/index.html` without touching the `h1`, and opened a PR targeting `cicd-floci`.
+
+```bash
+git checkout cicd-floci
+git checkout -b update-greeting
+# edited site/index.html paragraph only
+git push -u origin update-greeting
+```
+
+The PR run executed all steps through Plan, then showed Apply, Verify S3, Verify DynamoDB and Lambda, and Destroy as **skipped** — the `if: github.event_name == 'push'` condition evaluated to false because the event was `pull_request`.
+
+[screenshot: PR run showing skipped steps]
+
+After merging, the merge commit triggered a push run on `cicd-floci` that executed every step green including Apply and Destroy.
+
+[screenshot: Final green run - all steps including Destroy]
+
+---
+
+# Troubleshooting
+
+Beat 1 showed that formatting is enforced at the CI level — a misplaced space fails the pipeline before anything deploys. Beat 3 was the most instructive: removing one `skip_` flag caused the provider to leave floci's sphere and contact real AWS, which rejected the dummy credentials with an STS error. Reading that error backwards — STS → account lookup → missing skip flag — is the pattern for diagnosing provider configuration issues. Beat 5 showed that job-level environment variables are the only reliable way to share values across steps, since each `run:` step starts in a fresh shell.
