@@ -347,7 +347,7 @@ terraform fmt main.tf
 
 Changed `var.student_name` to `var.student_nam` in `main.tf`. The Validate configuration step went red with a reference to an undeclared variable.
 
-[screenshot: Beat 2 red run - Validate configuration step expanded]
+<img width="1274" height="60" alt="image" src="https://github.com/user-attachments/assets/8bfc1230-8acf-4b26-988a-e115d1228bad" />
 
 ## Beat 3 – Missing skip flag
 
