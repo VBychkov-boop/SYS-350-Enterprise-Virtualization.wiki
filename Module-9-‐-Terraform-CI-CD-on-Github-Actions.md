@@ -353,13 +353,11 @@ Changed `var.student_name` to `var.student_nam` in `main.tf`. The Validate confi
 
 Deleted `skip_requesting_account_id = true` from the provider block. The Plan step went red with an STS credentials error — the provider tried to contact real AWS to verify the dummy credentials.
 
-[screenshot: Beat 3 red run - Plan step expanded showing STS error]
 
 ## Beat 5 – Missing env block
 
 Removed the job-level `env:` block from the workflow. The Verify S3 website step went red because `TF_VAR_student_name` was unset, so the curl URL expanded with an empty bucket name. Each `run:` step is a fresh shell, so variables must live in the job-level `env:` block to be available across all steps.
 
-[screenshot: Beat 5 red run - Verify S3 website step expanded]
 
 ---
 
@@ -367,7 +365,6 @@ Removed the job-level `env:` block from the workflow. The Verify S3 website step
 
 Pushed an empty commit to `main` — no run appeared in the Actions tab at all. Then pushed the same commit to `cicd-floci` and a run started immediately. The `branches: [cicd-floci]` filter in the `on:` block is what controls this. `push.branches` reads the branch being pushed to, and `pull_request.branches` reads the target branch of the PR.
 
-[screenshot: Actions tab showing no run for the main push]
 
 ---
 
@@ -384,11 +381,11 @@ git push -u origin update-greeting
 
 The PR run executed all steps through Plan, then showed Apply, Verify S3, Verify DynamoDB and Lambda, and Destroy as **skipped** — the `if: github.event_name == 'push'` condition evaluated to false because the event was `pull_request`.
 
-[screenshot: PR run showing skipped steps]
 
 After merging, the merge commit triggered a push run on `cicd-floci` that executed every step green including Apply and Destroy.
 
-[screenshot: Final green run - all steps including Destroy]
+<img width="1274" height="729" alt="image" src="https://github.com/user-attachments/assets/537ece3c-4460-4687-9ec5-118bc6c68efa" />
+
 
 ---
 
