@@ -246,4 +246,4 @@ This confirmed the check gate fires automatically on every PR, no manual step ne
  
 ### Reflection
 
-For the sabotage test, I found out about a port conflict by ass8igning `victoria-win2025` a viewer_port already held by a stale Docker proxy process from a previous failed run. The pipeline apply stage caught it when the run didn't work and came back with "Port is already allocated". The fi needed to things: changing the port in terraform.tfvars, and adding a pre-apply cleanup step to remove any leftover contsainers.
+For the sabotage test, I found out about a port conflict by ass8igning `victoria-win2025` a viewer_port already held by a stale Docker proxy process from a previous failed run. The pipeline apply stage caught it when the run didn't work and came back with "Port is already allocated". The fi needed to things: changing the port in terraform.tfvars, and adding a pre-apply cleanup step to remove any leftover containers.
